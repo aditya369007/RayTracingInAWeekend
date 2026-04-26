@@ -19,7 +19,7 @@ class Vec3 {
   Vec3 operator-() const { return Vec3(-v[0], -v[1], -v[2]); }
   T operator[](int i) const { return v[i]; }
 
-  Vec3& operator+=(const Vec3& vector) const {
+  Vec3& operator+=(const Vec3& vector) {
     v[0] += vector.x();
     v[1] += vector.y();
     v[2] += vector.z();
@@ -62,34 +62,52 @@ std::ostream& operator<<(std::ostream& out, const Vec3<T>& vec3) {
 
 template <typename T>
   requires std::is_arithmetic_v<T>
-Vec3<T> operator+(const Vec3<T>& u, Vec3<T>& v) {
-  return Vec3<T>(u.x() + v[0], u.y() + v[1], v[2]);
+Vec3<T> operator+(const Vec3<T>& u, const Vec3<T>& v) {
+  return Vec3<T>(u.x() + v.x(), u.y() + v.y(), u.z() + v.z());
 }
 
 template <typename T>
   requires std::is_arithmetic_v<T>
-Vec3<T> operator*(Vec3<T>& v, const T t) {
-  return Vec3<T>(t * v[0], t * v[1], t * v[2]);
+Vec3<T> operator-(const Vec3<T>& u, const Vec3<T>& v) {
+  return Vec3<T>(u.x() - v.x(), u.y() - v.y(), u.z() - v.z());
 }
 
 template <typename T>
   requires std::is_arithmetic_v<T>
-Vec3<T> operator/(Vec3<T>& v, const T t) {
-  return (1 / t) * v;
+Vec3<T> operator*(const Vec3<T>& u, const Vec3<T>& v) {
+  return Vec3<T>(u.x() * v.x(), u.y() * v.y(), u.z() * v.z());
 }
 
 template <typename T>
   requires std::is_arithmetic_v<T>
-double dot(const Vec3<T>& u, const Vec3<T>& v) {
-  return u.e[0] * v.e[0] + u.e[1] * v.e[1] + u.e[2] * v.e[2];
+Vec3<T> operator*(T t, const Vec3<T>& v) {
+  return Vec3<T>(t * v.x(), t * v.y(), t * v.z());
+}
+
+template <typename T>
+  requires std::is_arithmetic_v<T>
+Vec3<T> operator*(const Vec3<T>& v, T t) {
+  return t * v;
+}
+
+template <typename T>
+  requires std::is_arithmetic_v<T>
+Vec3<T> operator/(const Vec3<T>& v, T t) {
+  return v * (T{1} / t);
+}
+
+template <typename T>
+  requires std::is_arithmetic_v<T>
+T dot(const Vec3<T>& u, const Vec3<T>& v) {
+  return u.x() * v.x() + u.y() * v.y() + u.z() * v.z();
 }
 
 template <typename T>
   requires std::is_arithmetic_v<T>
 Vec3<T> cross(const Vec3<T>& u, const Vec3<T>& v) {
-  return Vec3<T>(u.e[1] * v.e[2] - u.e[2] * v.e[1],
-                 u.e[2] * v.e[0] - u.e[0] * v.e[2],
-                 u.e[0] * v.e[1] - u.e[1] * v.e[0]);
+  return Vec3<T>(u.y() * v.z() - u.z() * v.y(),
+                 u.z() * v.x() - u.x() * v.z(),
+                 u.x() * v.y() - u.y() * v.x());
 }
 
 template <typename T>

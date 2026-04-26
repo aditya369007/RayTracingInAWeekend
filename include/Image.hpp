@@ -13,7 +13,10 @@ class Image {
       std::clog << "\rScanlines remaining: " << (height - y) << ' '
                 << std::flush;
       for (int x = 0; x < width; x++) {
-        auto pixel_color = color<double>(x / (width - 1), y / (height - 1), 0);
+        auto pixel_color = color<double>(
+            static_cast<double>(x) / (width - 1),
+            static_cast<double>(y) / (height - 1),
+            0.0);
 
         write_color(std::cout, pixel_color);
       }

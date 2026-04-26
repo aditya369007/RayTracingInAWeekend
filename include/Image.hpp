@@ -27,8 +27,6 @@ class Image {
  private:
   int width = 256;
   int height = 256;
-  static constexpr double b = 0.0;
-  static constexpr int ib = static_cast<int>(b * 255.99);
   void printImageHeader() const {
     std::cout << "P3\n" << width << ' ' << height << "\n255\n";
   }

@@ -21,6 +21,7 @@ class Vec3 {
 
   Vec3 operator-() const { return Vec3(-v[0], -v[1], -v[2]); }
   T operator[](int i) const { return v[i]; }
+  T& operator[](int i) { return v[i]; }
 
   Vec3& operator+=(const Vec3& other) {
     v[0] += other.v[0];
@@ -51,9 +52,7 @@ class Vec3 {
     return std::sqrt(length_squared());
   }
 
-  T length_squared() const {
-    return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-  }
+  T length_squared() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
 
  private:
   std::array<T, 3> v;
@@ -104,10 +103,11 @@ T dot(const Vec3<T>& u, const Vec3<T>& v) {
 
 template <Arithmetic T>
 Vec3<T> cross(const Vec3<T>& u, const Vec3<T>& v) {
-  return Vec3<T>(u.y() * v.z() - u.z() * v.y(),
-                 u.z() * v.x() - u.x() * v.z(),
+  return Vec3<T>(u.y() * v.z() - u.z() * v.y(), u.z() * v.x() - u.x() * v.z(),
                  u.x() * v.y() - u.y() * v.x());
 }
 
 template <Arithmetic T>
-Vec3<T> unit_vector(const Vec3<T>& v) { return v / v.length(); }
+Vec3<T> unit_vector(const Vec3<T>& v) {
+  return v / v.length();
+}

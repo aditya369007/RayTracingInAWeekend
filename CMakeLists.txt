@@ -3,6 +3,5 @@ project(RayTracingInAWeekend)
 
 set(CMAKE_CXX_STANDARD 26)
 
-include_directories(include)
-
 add_executable(RayTracingInAWeekend main.cpp)
+target_include_directories(RayTracingInAWeekend PRIVATE include)

@@ -3,8 +3,9 @@
 //
 
 #pragma once
-#include <Vector.hpp>
 #include <ostream>
+
+#include "Vector.hpp"
 
 template <typename T>
   requires std::is_arithmetic_v<T>

@@ -1,33 +1,36 @@
 #pragma once
-#include <Color.hpp>
-#include <iostream>
+#include <cstddef>
+#include <ostream>
+#include <vector>
+
+#include "Color.hpp"
 
 class Image {
  public:
   explicit Image(const int width = 256, const int height = 256)
-      : width(width), height(height) {}
+      : width_(width),
+        height_(height),
+        pixels_(static_cast<std::size_t>(width) * height) {}
 
-  void renderImage() const {
-    printImageHeader();
-    for (int y = 0; y < height; y++) {
-      std::clog << "\rScanlines remaining: " << (height - y) << ' '
-                << std::flush;
-      for (int x = 0; x < width; x++) {
-        auto pixel_color = color<double>(
-            static_cast<double>(x) / (width - 1),
-            static_cast<double>(y) / (height - 1),
-            0.0);
+  [[nodiscard]] int width() const { return width_; }
+  [[nodiscard]] int height() const { return height_; }
 
-        write_color(std::cout, pixel_color);
-      }
-    }
-    std::clog << "\rDone.                 \n";
+  color<double>& at(const int x, const int y) { return pixels_[y * width_ + x]; }
+  [[nodiscard]] const color<double>& at(const int x, const int y) const {
+    return pixels_[y * width_ + x];
   }
 
  private:
-  int width = 256;
-  int height = 256;
-  void printImageHeader() const {
-    std::cout << "P3\n" << width << ' ' << height << "\n255\n";
-  }
+  int width_;
+  int height_;
+  std::vector<color<double>> pixels_;
 };
+
+inline void write_ppm(std::ostream& out, const Image& image) {
+  out << "P3\n" << image.width() << ' ' << image.height() << "\n255\n";
+  for (int y = 0; y < image.height(); ++y) {
+    for (int x = 0; x < image.width(); ++x) {
+      write_color(out, image.at(x, y));
+    }
+  }
+}

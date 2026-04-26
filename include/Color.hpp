@@ -7,12 +7,10 @@
 
 #include "Vector.hpp"
 
-template <typename T>
-  requires std::is_arithmetic_v<T>
+template <Arithmetic T>
 using color = Vec3<T>;
 
-template <typename T>
-  requires std::is_arithmetic_v<T>
+template <Arithmetic T>
 void write_color(std::ostream& out, const color<T>& pixel_color) {
   auto r = pixel_color.x();
   auto g = pixel_color.y();

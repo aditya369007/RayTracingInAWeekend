@@ -1,29 +1,27 @@
 #pragma once
+#include <Color.hpp>
 #include <iostream>
 
 class Image {
-public:
+ public:
   explicit Image(const int width = 256, const int height = 256)
       : width(width), height(height) {}
 
   void renderImage() const {
     printImageHeader();
     for (int y = 0; y < height; y++) {
-      std::clog << "\rScanlines remaining: " << (height - y) << ' ' << std::flush;
+      std::clog << "\rScanlines remaining: " << (height - y) << ' '
+                << std::flush;
       for (int x = 0; x < width; x++) {
-        const auto r = static_cast<double>(x) / (width - 1);
-        const auto g = static_cast<double>(y) / (height - 1);
+        auto pixel_color = color<double>(x / (width - 1), y / (height - 1), 0);
 
-        const int ir = static_cast<int>(r * 255.99);
-        const int ig = static_cast<int>(g * 255.99);
-
-        std::cout << ir << ' ' << ig << ' ' << ib << '\n';
+        write_color(std::cout, pixel_color);
       }
     }
     std::clog << "\rDone.                 \n";
   }
 
-private:
+ private:
   int width = 256;
   int height = 256;
   static constexpr double b = 0.0;

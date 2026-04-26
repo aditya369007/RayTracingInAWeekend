@@ -1,4 +1,4 @@
-#include <Image.h>
+#include <Image.hpp>
 
 int main() {
   const auto img = Image();

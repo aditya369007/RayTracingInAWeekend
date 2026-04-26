@@ -1,0 +1,22 @@
+# Build directories
+cmake-build-*/
+build/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Binaries / artifacts
+*.o
+*.obj
+*.exe
+*.out
+*.ppm

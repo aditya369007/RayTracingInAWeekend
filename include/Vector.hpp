@@ -81,19 +81,20 @@ Vec3<T> operator*(const Vec3<T>& u, const Vec3<T>& v) {
   return Vec3<T>(u.x() * v.x(), u.y() * v.y(), u.z() * v.z());
 }
 
-template <Arithmetic T>
-Vec3<T> operator*(T t, const Vec3<T>& v) {
-  return Vec3<T>(t * v.x(), t * v.y(), t * v.z());
+template <Arithmetic T, Arithmetic U>
+Vec3<T> operator*(U t, const Vec3<T>& v) {
+  const auto s = static_cast<T>(t);
+  return Vec3<T>(s * v.x(), s * v.y(), s * v.z());
 }
 
-template <Arithmetic T>
-Vec3<T> operator*(const Vec3<T>& v, T t) {
+template <Arithmetic T, Arithmetic U>
+Vec3<T> operator*(const Vec3<T>& v, U t) {
   return t * v;
 }
 
-template <std::floating_point T>
-Vec3<T> operator/(const Vec3<T>& v, T t) {
-  return v * (T{1} / t);
+template <std::floating_point T, Arithmetic U>
+Vec3<T> operator/(const Vec3<T>& v, U t) {
+  return v * (T{1} / static_cast<T>(t));
 }
 
 template <Arithmetic T>
